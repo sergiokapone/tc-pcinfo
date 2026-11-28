@@ -1,0 +1,32 @@
+PCInfo - Freeware License
+
+Copyright (c) 2026 sergiokapone. All rights reserved.
+
+PCInfo (the files PCInfo.wfx and PCInfo.wfx64, their documentation and the example
+settings file) is FREEWARE. The source code is not published.
+
+You MAY:
+  - use PCInfo free of charge, for private, educational and commercial purposes,
+    on any number of computers;
+  - copy and distribute the original, unmodified archive (PCInfo-x.y.zip) free of
+    charge, provided that this license file stays in it. Putting it on software
+    archives, mirrors and plugin collections is welcome.
+
+You MAY NOT:
+  - sell PCInfo or charge for its distribution (a reasonable media or download fee
+    of a software archive is fine);
+  - modify, decompile, disassemble, reverse engineer or otherwise try to extract the
+    source code of PCInfo, or remove or change its copyright notices;
+  - present PCInfo as your own work.
+
+NO WARRANTY. PCInfo is provided "AS IS", without warranty of any kind, express or
+implied, including but not limited to merchantability, fitness for a particular purpose
+and non-infringement. The author is not liable for any damage or loss of data arising
+from the use of, or the inability to use, PCInfo. You use it at your own risk.
+
+HWiNFO is a product of REALiX s.r.o.; PCInfo is not affiliated with it and only reads
+the data that HWiNFO publishes when its "Shared Memory Support" is switched on.
+
+The author keeps all rights not expressly granted here.
+
+Bugs and questions: https://github.com/sergiokapone/tc-pcinfo

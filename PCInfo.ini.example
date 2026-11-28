@@ -1,0 +1,25 @@
+; PCInfo settings. Copy as PCInfo.ini next to PCInfo.wfx64 and change what you need.
+[PCInfo]
+; Interface language: auto (from Total Commander) | uk | ru | en
+Language=auto
+
+; Format of the per-device files: txt | md | html | json
+ItemFormat=txt
+
+; Which files the "Report" folder shows (any of txt, md, html, json, comma separated)
+ReportFormats=txt,md,html,json
+
+; 1 = serial numbers, UUID, MAC, IP addresses, SSID and the computer name are replaced by ••••
+;     (for reports you post on a forum)
+HideSerials=0
+
+; Path to HWiNFO64.exe when it is not found automatically (environment variables allowed).
+; Searched: the running HWiNFO, %COMMANDER_PATH%\Utility\HWiNFO64, Program Files, PATH.
+HWiNFO=
+
+; Names of sensors and readings: auto (English when the plugin language is English, otherwise as HWiNFO shows them)
+; | hwinfo (always HWiNFO's own, possibly translated, names) | english (always HWiNFO's original English names)
+SensorNames=auto
+
+; 1 = the plugin offers its own columns (Value / Min / Max / Average); 0 = Total Commander's default view
+DefaultColumns=1
