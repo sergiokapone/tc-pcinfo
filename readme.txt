@@ -1,5 +1,5 @@
-PCInfo 1.3 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
-===========================================================================================
+PCInfo 1.3.1 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
+==============================================================================================
 
 PCInfo shows the hardware of this computer as a virtual folder in Network Neighborhood
 ("PC Info"): processor, memory modules, video cards and monitors, disks with their health,
@@ -9,9 +9,10 @@ JSON. Live sensors (GPU, drives, memory, battery, network, CPU load) are read by
 plugin itself. Works out of the box: no driver of its own, no administrator rights,
 nothing else to install. Optional: CPU temperature and power come from the free PawnIO
 driver when it is installed and Total Commander runs as administrator.
+Requires Windows 7 or later (tested on Windows 10).
 
 INSTALLATION
-  Open PCInfo-1.3.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open PCInfo-1.3.1.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "PC Info".
 
 FOLDERS

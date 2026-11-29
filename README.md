@@ -10,7 +10,7 @@
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.3**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.3.1**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -36,13 +36,13 @@ Freeware. Version **1.3**. [Download](https://github.com/sergiokapone/tc-pcinfo/
 
 ## Installation
 
-1. Download `PCInfo-1.3.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
+1. Download `PCInfo-1.3.1.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\PCInfo` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **PC Info**.
 
 Manual installation: copy `PCInfo.wfx` and `PCInfo.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*.
 
-**Requirements:** Total Commander (tested with 11.58, 64-bit; the 32-bit build is included), Windows 10 or 11. Optional: [PawnIO](https://pawnio.eu) for CPU temperature and power.
+**Requirements:** Total Commander (tested with 11.58, 64-bit; the 32-bit build is included), Windows 7 or later (tested on Windows 10). Optional: [PawnIO](https://pawnio.eu) for CPU temperature and power.
 
 ## What you see
 
@@ -158,6 +158,9 @@ DefaultColumns=1
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.3.1 (2026-11-29)
+- Loads on Windows 7 and 8.1 again: the plugin no longer requires a function that exists only since Windows 8. Thanks, petermad!
 
 ### 1.3 (2026-11-29)
 - Without PawnIO, the Sensors column and the Summary show the hottest ACPI thermal zone, labelled "not the CPU sensor"; "⚠ CPU temperature" explains what this value is.
