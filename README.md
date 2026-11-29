@@ -10,7 +10,7 @@
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.3**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -36,7 +36,7 @@ Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-pcinfo/
 
 ## Installation
 
-1. Download `PCInfo-1.2.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
+1. Download `PCInfo-1.3.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\PCInfo` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **PC Info**.
 
@@ -88,7 +88,9 @@ Every sensor is a folder, every reading a file with the columns **Value, Min, Ma
 
 ![A video card (D3DKMT: temperature, clocks, load, memory) and an NVMe drive (all its temperature sensors, activity, read and write rate)](screenshots/7-sensors-gpu-drive.png)
 
-**CPU temperature and power.** Windows does not give them to ordinary programs; only a kernel driver can read them. PCInfo has no driver of its own: it uses **PawnIO**, an open-source, signed driver that LibreHardwareMonitor and FanControl use too, with its signed modules *IntelMSR* and *AMDFamily17* that PCInfo carries inside. PawnIO admits administrator processes only, so Total Commander has to run as administrator. Without it, the Sensors folder holds **⚠ CPU temperature**, a file that says what is missing; all other sensors work anyway.
+**CPU temperature and power.** Windows does not give the core temperatures, power and core clocks to ordinary programs; only a kernel driver can read them. PCInfo has no driver of its own: it uses **PawnIO**, an open-source, signed driver that LibreHardwareMonitor and FanControl use too, with its signed modules *IntelMSR* and *AMDFamily17* that PCInfo carries inside. PawnIO admits administrator processes only, so Total Commander has to run as administrator. Without it, the Sensors folder holds **⚠ CPU temperature**, a file that says what is missing; all other sensors work anyway.
+
+**Without PawnIO** the Sensors column and the Summary show the hottest **ACPI thermal zone** instead, labelled "ACPI 52 °C (not the CPU sensor)". Windows gives this value without a driver, but it is not the CPU's own sensor: the firmware (BIOS / embedded controller) publishes it for its fan control, measured wherever the board maker decided and updated every few seconds. It can differ from the core temperatures by 10 °C or more; a dummy 27.8 °C (common on desktop boards) is ignored.
 
 ![Total Commander without administrator rights: the CPU shows load and clock only, "⚠ CPU temperature" says what is missing (Quick View on the right)](screenshots/8-cpu-temperature-help.png)
 
@@ -144,7 +146,8 @@ DefaultColumns=1
 
 ## Limits
 
-- CPU temperature and power need PawnIO and Total Commander running as administrator (64-bit Total Commander; Intel Core and AMD Ryzen / EPYC). Without them the CPU sensor shows load and average clock.
+- CPU temperature and power need PawnIO and Total Commander running as administrator (64-bit Total Commander; Intel Core and AMD Ryzen / EPYC). Without them the CPU sensor shows load and average clock, and the ACPI thermal zone stands in as a rough value.
+- Total Commander shows a tooltip only for truncated file names, not for long values in the columns; the full text is in the file (F3 or Ctrl+Q).
 - GPU readings are what the display driver reports to Windows: some integrated GPUs report only the clock, a sleeping discrete GPU may report its last values.
 - Fans and voltages of the motherboard are not read (they would need a driver for every monitoring chip).
 - SMART of SATA disks is read without administrator rights where the disk driver allows it; otherwise the disk says so.
@@ -155,6 +158,12 @@ DefaultColumns=1
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.3 (2026-11-29)
+- Without PawnIO, the Sensors column and the Summary show the hottest ACPI thermal zone, labelled "not the CPU sensor"; "⚠ CPU temperature" explains what this value is.
+- Short values in the columns ("PawnIO needed"); the full explanation stays in the file.
+- A wider Value column in the plugin's own column set.
+- Thanks, beb!
 
 ### 1.2 (2026-11-29)
 - **Bluetooth**: adapter, Bluetooth version (from the LMP version of the radio), chip maker, address, driver, paired and connected devices; also in the Network line of the summary.

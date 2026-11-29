@@ -1,4 +1,4 @@
-PCInfo 1.2 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
+PCInfo 1.3 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
 ===========================================================================================
 
 PCInfo shows the hardware of this computer as a virtual folder in Network Neighborhood
@@ -11,7 +11,7 @@ nothing else to install. Optional: CPU temperature and power come from the free 
 driver when it is installed and Total Commander runs as administrator.
 
 INSTALLATION
-  Open PCInfo-1.2.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open PCInfo-1.3.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "PC Info".
 
 FOLDERS
@@ -47,7 +47,9 @@ SENSORS
     CPU      package and core temperatures, power (package, cores, graphics, DRAM),
              effective clock of every core (Intel Core; AMD Ryzen / EPYC: Tctl/Tdie,
              CCD temperatures, power)
-  Without PawnIO the folder holds "⚠ CPU temperature" that says what is missing.
+  Without PawnIO the folder holds "⚠ CPU temperature" that says what is missing, and
+  the column / Summary show the ACPI thermal zone, labelled "not the CPU sensor": a
+  firmware value, often near the CPU, that can differ from the cores by 10 °C or more.
   When HWiNFO is found, "↗ Open HWiNFO" starts it (Enter).
 
 KEYS
