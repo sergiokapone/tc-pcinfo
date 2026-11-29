@@ -160,7 +160,7 @@ DefaultColumns=1
 ## Changelog
 
 ### 1.3.1 (2026-11-29)
-- Loads on Windows 7 and 8.1 again: the plugin no longer requires a function that exists only since Windows 8. Thanks, petermad!
+- Loads on Windows 7 and 8.1: the plugin no longer requires a function that exists only since Windows 8. Thanks, petermad!
 
 ### 1.3 (2026-11-29)
 - Without PawnIO, the Sensors column and the Summary show the hottest ACPI thermal zone, labelled "not the CPU sensor"; "⚠ CPU temperature" explains what this value is.
