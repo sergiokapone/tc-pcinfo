@@ -13,12 +13,12 @@ ReportFormats=txt,md,html,json
 ;     (for reports you post on a forum)
 HideSerials=0
 
-; Path to HWiNFO64.exe when it is not found automatically (environment variables allowed).
-; Searched: the running HWiNFO, %COMMANDER_PATH%\Utility\HWiNFO64, Program Files, PATH.
+; Path to HWiNFO64.exe for the "Open HWiNFO" entry in Sensors, when it is not found automatically
+; (environment variables allowed). Searched: the running HWiNFO, %COMMANDER_PATH%\Utility\HWiNFO64, Program Files, PATH.
+; PCInfo reads its sensors itself; HWiNFO is only offered as an alternative.
 HWiNFO=
 
-; Names of sensors and readings: auto (English when the plugin language is English, otherwise as HWiNFO shows them)
-; | hwinfo (always HWiNFO's own, possibly translated, names) | english (always HWiNFO's original English names)
+; Names of sensors and readings: auto (in the plugin language) | english (always English)
 SensorNames=auto
 
 ; 1 = the plugin offers its own columns (Value / Min / Max / Average); 0 = Total Commander's default view

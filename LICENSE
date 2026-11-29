@@ -16,7 +16,8 @@ You MAY NOT:
   - sell PCInfo or charge for its distribution (a reasonable media or download fee
     of a software archive is fine);
   - modify, decompile, disassemble, reverse engineer or otherwise try to extract the
-    source code of PCInfo, or remove or change its copyright notices;
+    source code of PCInfo (the third-party parts below excepted), or remove or change
+    its copyright notices;
   - present PCInfo as your own work.
 
 NO WARRANTY. PCInfo is provided "AS IS", without warranty of any kind, express or
@@ -24,8 +25,14 @@ implied, including but not limited to merchantability, fitness for a particular 
 and non-infringement. The author is not liable for any damage or loss of data arising
 from the use of, or the inability to use, PCInfo. You use it at your own risk.
 
-HWiNFO is a product of REALiX s.r.o.; PCInfo is not affiliated with it and only reads
-the data that HWiNFO publishes when its "Shared Memory Support" is switched on.
+THIRD-PARTY PARTS. PCInfo carries two signed modules of the PawnIO driver, IntelMSR
+and AMDFamily17, (C) namazso, https://github.com/namazso/PawnIO.Modules, licensed under
+the GNU Lesser General Public License 2.1 or later (text: PawnIO-modules-LGPL-2.1.txt).
+They are separate works and not covered by this license: you may extract, use and
+replace them under the LGPL; a file IntelMSR.bin or AMDFamily17.bin next to the plugin
+is used instead of the built-in one. The PawnIO driver itself is not included.
+HWiNFO is a product of REALiX s.r.o.; PCInfo is not affiliated with it and can only
+start it.
 
 The author keeps all rights not expressly granted here.
 
