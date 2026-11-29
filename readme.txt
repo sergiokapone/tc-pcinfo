@@ -6,8 +6,9 @@ PCInfo shows the hardware of this computer as a virtual folder in Network Neighb
 network adapters, audio, PCI/USB devices and the battery. Every device is a small text
 file (F3 to view, F5 to save); the whole report can be saved as TXT, Markdown, HTML or
 JSON. Live sensors (GPU, drives, memory, battery, network, CPU load) are read by the
-plugin itself; CPU temperature and power come from the free PawnIO driver when it is
-installed. No driver of its own, no HWiNFO needed.
+plugin itself. Works out of the box: no driver of its own, no administrator rights,
+nothing else to install. Optional: CPU temperature and power come from the free PawnIO
+driver when it is installed and Total Commander runs as administrator.
 
 INSTALLATION
   Open PCInfo-1.1.zip in Total Commander and confirm. Then: Network Neighborhood

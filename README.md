@@ -2,8 +2,8 @@
 
 **PCInfo** is a file system plugin (WFX) for [Total Commander](https://www.ghisler.com/) that shows the hardware of your computer as a virtual folder, a little like HWiNFO's summary: processor, memory modules, video cards and monitors, disks with their health, network adapters, audio, PCI/USB devices and the battery. Every device is a small text file you can view with F3, and the whole report can be saved as **TXT, Markdown, HTML or JSON**. Live **sensors** are read by the plugin itself: GPU temperature, clocks and load, drive temperatures and activity, memory, battery, network, CPU load and clock, and, with the free [PawnIO](https://pawnio.eu) driver, CPU core temperatures, power and core clocks.
 
-- **No driver of its own.** Everything is read with Windows' own interfaces (SMBIOS, CPUID, SetupAPI, DXGI, D3DKMT, EDID, storage queries, performance counters, IP Helper, WLAN API, battery queries). Only CPU temperature and power need a kernel driver; PCInfo uses PawnIO when it is installed.
-- **No administrator rights** needed, except for CPU temperature and power (PawnIO admits administrators only).
+- **Works out of the box:** no driver of its own, no administrator rights, nothing else to install. Everything is read with Windows' own interfaces (SMBIOS, CPUID, SetupAPI, DXGI, D3DKMT, EDID, storage queries, performance counters, IP Helper, WLAN API, battery queries).
+- **Optional:** CPU temperature and power need a kernel driver. If [PawnIO](https://pawnio.eu) is installed (signed, open source, also used by LibreHardwareMonitor and FanControl) and Total Commander runs as administrator, PCInfo uses it; otherwise everything else works and the Sensors folder says what is missing.
 - **Fast.** The whole computer is read in about 0.1 second.
 - **Columns** with a one-line summary of every section and device; for sensors: Value, Min, Max, Average.
 - **Reports** for a forum post or a support request, with `HideSerials=1` to hide serial numbers, MAC and IP addresses, the Wi-Fi name and the computer name.
