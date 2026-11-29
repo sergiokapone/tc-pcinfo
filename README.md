@@ -1,16 +1,16 @@
 # PCInfo — your computer's hardware in Total Commander
 
-**PCInfo** is a file system plugin (WFX) for [Total Commander](https://www.ghisler.com/) that shows the hardware of your computer as a virtual folder, a little like HWiNFO's summary: processor, memory modules, video cards and monitors, disks with their health, network adapters, audio, PCI/USB devices and the battery. Every device is a small text file you can view with F3, and the whole report can be saved as **TXT, Markdown, HTML or JSON**. Live **sensors** are read by the plugin itself: GPU temperature, clocks and load, drive temperatures and activity, memory, battery, network, CPU load and clock, and, with the free [PawnIO](https://pawnio.eu) driver, CPU core temperatures, power and core clocks.
+**PCInfo** is a file system plugin (WFX) for [Total Commander](https://www.ghisler.com/) that shows the hardware of your computer as a virtual folder, a little like HWiNFO's summary: processor, memory modules, video cards and monitors, disks with their health, network adapters and Bluetooth, audio, PCI/USB devices and the battery. Every device is a small text file you can view with F3, and the whole report can be saved as **TXT, Markdown, HTML or JSON**. Live **sensors** are read by the plugin itself: GPU temperature, clocks and load, drive temperatures and activity, memory, battery, network, CPU load and clock, and, with the free [PawnIO](https://pawnio.eu) driver, CPU core temperatures, power and core clocks.
 
 - **Works out of the box:** no driver of its own, no administrator rights, nothing else to install. Everything is read with Windows' own interfaces (SMBIOS, CPUID, SetupAPI, DXGI, D3DKMT, EDID, storage queries, performance counters, IP Helper, WLAN API, battery queries).
 - **Optional:** CPU temperature and power need a kernel driver. If [PawnIO](https://pawnio.eu) is installed (signed, open source, also used by LibreHardwareMonitor and FanControl) and Total Commander runs as administrator, PCInfo uses it; otherwise everything else works and the Sensors folder says what is missing.
 - **Fast.** The whole computer is read in about 0.1 second.
 - **Columns** with a one-line summary of every section and device; for sensors: Value, Min, Max, Average.
-- **Reports** for a forum post or a support request, with `HideSerials=1` to hide serial numbers, MAC and IP addresses, the Wi-Fi name and the computer name.
+- **Reports** for a forum post or a support request, with `HideSerials=1` to hide serial numbers, MAC and IP addresses, the Wi-Fi name, the computer and user name.
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.1**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -36,7 +36,7 @@ Freeware. Version **1.1**. [Download](https://github.com/sergiokapone/tc-pcinfo/
 
 ## Installation
 
-1. Download `PCInfo-1.1.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
+1. Download `PCInfo-1.2.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\PCInfo` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **PC Info**.
 
@@ -50,12 +50,12 @@ Manual installation: copy `PCInfo.wfx` and `PCInfo.wfx64` into one folder and ad
 |---|---|
 | **≡ Summary** | the whole computer on one page |
 | **Report** | the full report as `.txt`, `.md`, `.html`, `.json` (F5 saves it) |
-| **System** | operating system (version, build, install date, uptime), computer (maker, model, chassis), motherboard with its expansion slots, BIOS / UEFI, security and virtualization (TPM, Secure Boot, hardware virtualization, hypervisor, VBS) |
+| **System** | operating system (version, build, install date, uptime, user), computer (maker, model, chassis), motherboard with its expansion slots, BIOS / UEFI, security and virtualization (TPM, Secure Boot, hardware virtualization, hypervisor, VBS) |
 | **Processor** | model, CPUID signature, socket, microcode, cores / threads (performance and efficient cores on hybrid CPUs), clocks, caches, instruction sets, x86-64 level |
 | **Memory** | overview (installed, used, page file, kernel pools, slots, maximum) and every module: size, type, speed (rated / configured), ranks, voltage, maker, part number |
 | **Video** | every video card (video memory, PCIe link now and maximum, driver version and date, video BIOS) and every monitor from its EDID (model, size in inches, native resolution, frequency range, input, HDR, current mode) |
-| **Storage** | every disk: model, capacity, SSD / HDD, interface, firmware, TRIM, partition style, volumes; **NVMe health** (temperature, percentage used, data read / written, power-on hours, unsafe shutdowns, media errors) or **SMART** attributes of SATA disks |
-| **Network** | every adapter: state, speed, MAC, IPv4 / IPv6, gateway, DNS, DHCP; Wi-Fi network, standard, signal, channel, security; virtual adapters are marked |
+| **Storage** | every disk: model, capacity, SSD / HDD, interface, firmware, TRIM, partition style, volumes (used / total, %); **NVMe health** (temperature, percentage used, data read / written, power-on hours, unsafe shutdowns, media errors) or **SMART** attributes of SATA disks |
+| **Network** | every adapter: state, speed, MAC, IPv4 / IPv6, gateway, DNS, DHCP; Wi-Fi network, standard, signal, channel, security; virtual adapters are marked; **Bluetooth** adapter: version (5.x), chip maker, driver, paired devices |
 | **Audio** | sound devices with their drivers, active playback and recording endpoints |
 | **Devices** | all PCI devices (vendor, class, PCIe link) and USB devices (VID:PID) |
 | **Battery** | (laptops) design and full-charge capacity, wear, cycle count, charge, voltage, state |
@@ -131,7 +131,7 @@ The plugin is read-only: nothing can be deleted, moved or changed.
 Language=auto            ; auto (as Total Commander) | en | uk | ru
 ItemFormat=txt           ; per-device files: txt | md | html | json
 ReportFormats=txt,md,html,json
-HideSerials=0            ; 1 = hide serial numbers, UUID, MAC, IP, Wi-Fi name, computer name
+HideSerials=0            ; 1 = hide serial numbers, UUID, MAC, IP, Wi-Fi name, computer and user name, Bluetooth names
 HWiNFO=                  ; path to HWiNFO64.exe for "Open HWiNFO" when it is not found by itself
 SensorNames=auto         ; auto (plugin language) | english
 DefaultColumns=1
@@ -140,7 +140,7 @@ DefaultColumns=1
 ## Privacy
 
 - PCInfo only reads; it never writes to the system and makes **no network connections**. No telemetry, no update checks.
-- Reports contain serial numbers, MAC and IP addresses and the name of your Wi-Fi network. Before you post a report, set `HideSerials=1`: these values become `••••••••` and the computer name becomes "PC".
+- Reports contain serial numbers, MAC and IP addresses, the name of your Wi-Fi network, your user name and the names of paired Bluetooth devices. Before you post a report, set `HideSerials=1`: these values become `••••••••` and the computer name becomes "PC".
 
 ## Limits
 
@@ -151,9 +151,16 @@ DefaultColumns=1
 - Memory timings and chipset details beyond what Windows reports are not shown.
 - Names of network connections and some audio devices come from Windows in the language of your Windows.
 - Total Commander shows `꞉` (U+A789) instead of `:` and `∕` instead of `/` in names.
+- The public (external) IP address is not shown: only a server on the internet can tell it, and PCInfo makes no network connections.
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.2 (2026-11-29)
+- **Bluetooth**: adapter, Bluetooth version (from the LMP version of the radio), chip maker, address, driver, paired and connected devices; also in the Network line of the summary.
+- The user name in System › Operating system.
+- Volumes show used space and percentage: `NTFS, used 45.1 GB of 183 GB (25 %), free 138 GB`.
+- Thanks, KozakMak, for the comparison with fastfetch!
 
 ### 1.1 (2026-11-29)
 - Sensors are read by the plugin itself; HWiNFO is no longer needed (when it is found, **↗ Open HWiNFO** starts it).
