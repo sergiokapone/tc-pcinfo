@@ -1,4 +1,4 @@
-PCInfo 1.4 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
+PCInfo 1.5 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
 ============================================================================================
 
 PCInfo shows the hardware of this computer as a virtual folder in Network Neighborhood
@@ -12,7 +12,7 @@ driver when it is installed and Total Commander runs as administrator.
 Requires Windows 7 or later (tested on Windows 10).
 
 INSTALLATION
-  Open PCInfo-1.4.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open PCInfo-1.5.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "PC Info".
 
 FOLDERS
@@ -25,12 +25,17 @@ FOLDERS
                 instruction sets, x86-64 level
   Memory        overview and every module (size, type, speed, ranks, voltage, part number)
   Video         video cards (memory, PCIe link, driver) and monitors from their EDID
-  Storage       disks: model, interface, firmware, TRIM, volumes (used %); NVMe health or SMART
+  Storage       disks: model, interface, firmware, TRIM, volumes (used %); NVMe health or SMART;
+                "Disk N - SMART": the whole NVMe health log / full SMART table
   Network       adapters, addresses, Wi-Fi details; virtual adapters are marked;
                 Bluetooth: version, chip maker, driver, paired devices
   Audio         sound devices and active endpoints
   Devices       all PCI devices (with PCIe link) and USB devices (VID:PID)
   Battery       (laptops) design / full capacity, wear, cycles, state
+  Diagnostics   Crash log (blue screens with the likely cause, power losses, hardware,
+                disk and video driver errors from the event log, 90 days), Upgrade
+                (memory / M.2 slots, maximum), Used PC check (age, drive hours, unsafe
+                shutdowns, battery), Windows 11 readiness
   Sensors       live readings (see below)
   Every folder starts with "≡ <section>" = all of its devices in one file.
 
@@ -66,7 +71,7 @@ SETTINGS (PCInfo.ini next to the plugin; see PCInfo.ini.example)
   Language=auto            auto (as Total Commander) | en | uk | ru
   ItemFormat=txt           per-device files: txt | md | html | json
   ReportFormats=txt,md,html,json
-  HideSerials=0            1 = hide serials, UUID, MAC, IP, Wi-Fi name, computer/user name
+  HideSerials=0            1 = hide serials, UUID, product keys, MAC, IP, Wi-Fi name, computer/user name
   HWiNFO=                  path to HWiNFO64.exe for "Open HWiNFO" when it is not found
   SensorNames=auto         auto (plugin language) | english
   DefaultColumns=1         0 = no own column set
@@ -81,7 +86,9 @@ PRIVACY
 
 LIMITS
   - CPU temperature and power need PawnIO and Total Commander as administrator (64-bit).
-  - SMART of SATA disks is read where the disk driver allows it without admin rights.
+  - SMART of SATA disks is read where the disk driver allows it without admin rights;
+    thresholds need admin rights; drive error / self-test logs are not read.
+  - The crash log needs the Windows Event Log service.
   - Names of network connections and some devices come from Windows in its language.
   - No public IP address: only a server on the internet knows it.
   - Total Commander shows ꞉ instead of : and ∕ instead of / in names.

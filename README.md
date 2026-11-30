@@ -7,12 +7,13 @@
 - **Fast.** The whole computer is read in about 0.1 second.
 - **Columns** with a one-line summary of every section and device; for sensors: Value, Min, Max, Average.
 - **Check-up:** what is wrong with this computer or could be better: memory below its rated speed or in single-channel mode, a narrowed PCIe link, a missing or old video driver, drive warnings and wear, little free space, a worn battery, an old BIOS, Secure Boot / TPM, devices with errors in Device Manager, overheating.
+- **Diagnostics** for whoever repairs or buys the computer: a crash log from the Windows event log (blue screens with the likely cause, sudden power losses, hardware, disk and video driver errors), what can be upgraded (free memory and M.2 slots, the board's maximum), a used-PC check (age, drive hours and unsafe shutdowns, battery) and Windows 11 readiness requirement by requirement.
 - **History:** drive health once a day (data written, wear, power-on hours) with the trend, and the sensors recorded into CSV files for Excel.
 - **Reports** for a forum post or a support request, with `HideSerials=1` to hide serial numbers, MAC and IP addresses, the Wi-Fi name, the computer and user name.
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.4**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.5**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -27,6 +28,7 @@ Freeware. Version **1.4**. [Download](https://github.com/sergiokapone/tc-pcinfo/
 - [Sensors](#sensors)
 - [Reports](#reports)
 - [Check-up](#check-up)
+- [Diagnostics](#diagnostics)
 - [History](#history)
 - [Columns and keys](#columns-and-keys)
 - [Settings](#settings)
@@ -40,7 +42,7 @@ Freeware. Version **1.4**. [Download](https://github.com/sergiokapone/tc-pcinfo/
 
 ## Installation
 
-1. Download `PCInfo-1.4.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
+1. Download `PCInfo-1.5.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\PCInfo` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **PC Info**.
 
@@ -54,15 +56,16 @@ Manual installation: copy `PCInfo.wfx` and `PCInfo.wfx64` into one folder and ad
 |---|---|
 | **≡ Summary** | the whole computer on one page |
 | **Report** | the full report as `.txt`, `.md`, `.html`, `.json` (F5 saves it) |
-| **System** | operating system (version, build, install date, uptime, user), computer (maker, model, chassis), motherboard with its expansion slots, BIOS / UEFI, security and virtualization (TPM, Secure Boot, hardware virtualization, hypervisor, VBS) |
+| **System** | operating system (version, build, install date, uptime, user, product key and the OEM key in the firmware), computer (maker, model, chassis), motherboard with its expansion slots, BIOS / UEFI, security and virtualization (TPM, Secure Boot, hardware virtualization, hypervisor, VBS) |
 | **Processor** | model, CPUID signature, socket, microcode, cores / threads (performance and efficient cores on hybrid CPUs), clocks, caches, instruction sets, x86-64 level |
 | **Memory** | overview (installed, used, page file, kernel pools, slots, maximum) and every module: size, type, speed (rated / configured), ranks, voltage, maker, part number |
 | **Video** | every video card (video memory, PCIe link now and maximum, driver version and date, video BIOS) and every monitor from its EDID (model, size in inches, native resolution, frequency range, input, HDR, current mode) |
-| **Storage** | every disk: model, capacity, SSD / HDD, interface, firmware, TRIM, partition style, volumes (used / total, %); **NVMe health** (temperature, percentage used, data read / written, power-on hours, unsafe shutdowns, media errors) or **SMART** attributes of SATA disks |
+| **Storage** | every disk: model, capacity, SSD / HDD, interface, firmware, TRIM, partition style, volumes (used / total, %); **NVMe health** (temperature, percentage used, data read / written, power-on hours, unsafe shutdowns, media errors) or **SMART** attributes of SATA disks; **Disk N — SMART**: the whole NVMe health log or the full SMART attribute table (value, worst, threshold, raw, status), like CrystalDiskInfo |
 | **Network** | every adapter: state, speed, MAC, IPv4 / IPv6, gateway, DNS, DHCP; Wi-Fi network, standard, signal, channel, security; virtual adapters are marked; **Bluetooth** adapter: version (5.x), chip maker, driver, paired devices |
 | **Audio** | sound devices with their drivers, active playback and recording endpoints |
 | **Devices** | all PCI devices (vendor, class, PCIe link) and USB devices (VID:PID) |
 | **Battery** | (laptops) design and full-charge capacity, wear, cycle count, charge, voltage, state |
+| **Diagnostics** | crash log, upgrade, used-PC check, Windows 11 readiness, see below |
 | **Sensors** | live readings, see below |
 
 Every folder starts with **≡ &lt;section&gt;**, all of its devices in one file. F3 (or Enter) shows a file in the Lister, Ctrl+Q in the other panel, F5 copies it out.
@@ -133,6 +136,21 @@ The format of the per-device files is `ItemFormat=` (txt by default), the format
 
 The texts say what the finding means and what to do. Laptops are not told about the PCIe width, since the maker wires it.
 
+## Diagnostics
+
+The **Diagnostics** folder answers the questions of a repair shop or a buyer of a used computer. Its findings also go into the Check-up.
+
+| File | Contents |
+|---|---|
+| **Crash log** | the last 90 days of the Windows System event log: **blue screens** with the stop code, its name and the likely cause (hardware, memory, video, disk or a driver), **sudden power losses** and power-offs with the button (hangs), **WHEA** hardware errors, **disk errors** and controller resets, **video driver restarts** (TDR), **file system corruption**; every event with its date; minidumps and the full memory dump. When the Windows Event Log service has been turned off (some "tweaking" tools do it), the file says so and shows what is known anyway (the system drive's own count of unsafe shutdowns). |
+| **Upgrade** | memory: modules, used and free slots, the board's maximum, soldered memory, what to add (an identical module for dual channel); drives, free M.2 and PCIe slots as far as the BIOS lists them, a hard disk to replace with an SSD; the socket (laptops: soldered CPU); a worn battery |
+| **Used PC check** | Windows install date, BIOS date, the serial number to compare with the label, whether a Windows license is in the firmware; for every drive power-on hours (also as months at 8 h a day), power cycles, unsafe shutdowns, data written, wear; battery wear and cycles; crash counts; the Check-up totals; and a list of things to check by hand (screen, keys, ports, case, a run under load) |
+| **Windows 11** | every requirement with ✓ / ✗: CPU on Microsoft's list (by its generation), 2 cores and 1 GHz, POPCNT (without it 24H2 does not start at all), 4 GB memory, a 64 GB system drive, UEFI, Secure Boot, TPM 2.0, and the verdict |
+
+![Diagnostics: Upgrade and Windows 11 of a laptop](screenshots/11-diagnostics.png)
+
+No administrator rights are needed; the event log is only read.
+
 ## History
 
 The **History** folder keeps what a single look cannot show:
@@ -167,7 +185,7 @@ Apart from the logs in History, nothing can be deleted, moved or changed.
 Language=auto            ; auto (as Total Commander) | en | uk | ru
 ItemFormat=txt           ; per-device files: txt | md | html | json
 ReportFormats=txt,md,html,json
-HideSerials=0            ; 1 = hide serial numbers, UUID, MAC, IP, Wi-Fi name, computer and user name, Bluetooth names
+HideSerials=0            ; 1 = hide serial numbers, UUID, product keys, MAC, IP, Wi-Fi name, computer and user name, Bluetooth names
 HWiNFO=                  ; path to HWiNFO64.exe for "Open HWiNFO" when it is not found by itself
 SensorNames=auto         ; auto (plugin language) | english
 DefaultColumns=1
@@ -179,7 +197,7 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 ## Privacy
 
 - PCInfo only reads the hardware and makes **no network connections**. No telemetry, no update checks. The only files it writes are its own history in the `History` folder (a row per drive and day, and the sensor logs you start yourself).
-- Reports contain serial numbers, MAC and IP addresses, the name of your Wi-Fi network, your user name and the names of paired Bluetooth devices. Before you post a report, set `HideSerials=1`: these values become `••••••••` and the computer name becomes "PC".
+- Reports contain serial numbers, Windows product keys, MAC and IP addresses, the name of your Wi-Fi network, your user name and the names of paired Bluetooth devices. Before you post a report, set `HideSerials=1`: these values become `••••••••` and the computer name becomes "PC".
 
 ## Limits
 
@@ -187,7 +205,8 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 - Total Commander shows a tooltip only for truncated file names, not for long values in the columns; the full text is in the file (F3 or Ctrl+Q).
 - GPU readings are what the display driver reports to Windows: some integrated GPUs report only the clock, a sleeping discrete GPU may report its last values.
 - Fans and voltages of the motherboard are not read (they would need a driver for every monitoring chip).
-- SMART of SATA disks is read without administrator rights where the disk driver allows it; otherwise the disk says so.
+- SMART of SATA disks is read without administrator rights where the disk driver allows it; otherwise the disk says so. The SMART thresholds need administrator rights. The error and self-test logs of the drives are not read.
+- The crash log needs the Windows Event Log service; the Windows 11 CPU check goes by the processor's name and says so when it cannot tell.
 - Memory timings and chipset details beyond what Windows reports are not shown.
 - Names of network connections and some audio devices come from Windows in the language of your Windows.
 - Total Commander shows `꞉` (U+A789) instead of `:` and `∕` instead of `/` in names.
@@ -195,6 +214,12 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.5 (2026-11-30)
+- **Diagnostics** folder: **Crash log** (blue screens with the stop code and the likely cause, sudden power losses, hangs, WHEA hardware errors, disk errors, video driver restarts, file system corruption from the last 90 days of the event log; dumps), **Upgrade** (memory slots and maximum, M.2 / PCIe slots, socket), **Used PC check** (age, drive hours, power cycles and unsafe shutdowns, battery, crashes, a list of things to check by hand), **Windows 11** readiness.
+- **Disk N — SMART**: the whole NVMe health log or the full SMART attribute table of a SATA disk with value, worst, threshold (as administrator), raw value and status. Thanks, KozakMak, for the question!
+- The Windows product key and the OEM key in the firmware (hidden by `HideSerials=1`).
+- The 32-bit plugin shows the Windows install date too.
 
 ### 1.4 (2026-11-30)
 - Check-up: problems and tips found in the hardware data (memory below its rated speed or in single-channel mode, a narrowed PCIe link, a missing or old video driver, NVMe / SMART warnings and wear, little free space, a worn battery, an old BIOS, Secure Boot / TPM, devices with errors in Device Manager, overheating). History: drive health once a day with the trend and an estimate; the sensors recorded into CSV files.
