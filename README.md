@@ -6,11 +6,13 @@
 - **Optional:** CPU temperature and power need a kernel driver. If [PawnIO](https://pawnio.eu) is installed (signed, open source, also used by LibreHardwareMonitor and FanControl) and Total Commander runs as administrator, PCInfo uses it; otherwise everything else works and the Sensors folder says what is missing.
 - **Fast.** The whole computer is read in about 0.1 second.
 - **Columns** with a one-line summary of every section and device; for sensors: Value, Min, Max, Average.
+- **Check-up:** what is wrong with this computer or could be better: memory below its rated speed or in single-channel mode, a narrowed PCIe link, a missing or old video driver, drive warnings and wear, little free space, a worn battery, an old BIOS, Secure Boot / TPM, devices with errors in Device Manager, overheating.
+- **History:** drive health once a day (data written, wear, power-on hours) with the trend, and the sensors recorded into CSV files for Excel.
 - **Reports** for a forum post or a support request, with `HideSerials=1` to hide serial numbers, MAC and IP addresses, the Wi-Fi name, the computer and user name.
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.3.1**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.4**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -24,6 +26,8 @@ Freeware. Version **1.3.1**. [Download](https://github.com/sergiokapone/tc-pcinf
 - [What you see](#what-you-see)
 - [Sensors](#sensors)
 - [Reports](#reports)
+- [Check-up](#check-up)
+- [History](#history)
 - [Columns and keys](#columns-and-keys)
 - [Settings](#settings)
 - [Privacy](#privacy)
@@ -36,7 +40,7 @@ Freeware. Version **1.3.1**. [Download](https://github.com/sergiokapone/tc-pcinf
 
 ## Installation
 
-1. Download `PCInfo-1.3.1.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
+1. Download `PCInfo-1.4.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\PCInfo` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **PC Info**.
 
@@ -109,6 +113,34 @@ The **Report** folder has the whole computer in four formats; F5 saves the one y
 
 The format of the per-device files is `ItemFormat=` (txt by default), the formats in the Report folder are `ReportFormats=`.
 
+## Check-up
+
+**✓ / ℹ / ⚠ Check-up** in the root looks through what PCInfo has read and lists **problems** (⚠), **tips** (ℹ) and what was **checked and fine** (✓). The mark in front of the name and the Value column show the result at a glance ("tips: 2"); the summary and every report contain it too.
+
+![The root with the Check-up and the History folder](screenshots/9-root-checkup-history.png)
+
+![The Check-up of a laptop: one memory module in two slots, a dock that needs a restart](screenshots/10-checkup.png)
+
+| Area | Checked |
+|---|---|
+| Firmware | BIOS older than 3 years, legacy BIOS boot, Secure Boot off, no TPM or TPM 1.2, virtualization off, TRIM off in Windows |
+| Memory | running below the rated speed (XMP / EXPO off), one module in a board with more slots (single channel), modules of different size |
+| Video | no driver (Microsoft basic display adapter), a driver older than 2 years, a desktop card on a narrower PCIe link than it supports |
+| Drives | NVMe critical warnings, media errors, wear ≥ 80 % / 100 %; SMART failure prediction, reallocated / pending / uncorrectable sectors, cable (CRC) errors; less than 10 % free on a volume; Windows on a hard disk |
+| Battery | wear ≥ 30 % (tip) / 50 % (problem) |
+| Devices | every device with an error code in Device Manager (devices you disabled yourself are left out) |
+| Temperatures | CPU ≥ 95 °C, GPU ≥ 90 °C, drives ≥ 70 °C (the maximum since PCInfo was loaded; drives after the Sensors folder has been opened) |
+
+The texts say what the finding means and what to do. Laptops are not told about the PCIe width, since the maker wires it.
+
+## History
+
+The **History** folder keeps what a single look cannot show:
+
+- **≡ Disk health**: once a day, when PCInfo reads the hardware, it adds a row per drive with health data (NVMe or SMART) to `disks.csv`: data written, percentage used, power-on hours, errors. The file shows the history of every drive, how much it writes a day and a month, and after a month an estimate of when the wear reaches 100 %. `DiskHistory=0` turns it off.
+- **Sensor logs**: Enter on **● Record to CSV** in the Sensors folder records all readings every 2 seconds (`SensorLogInterval=`) into `Sensors <date> <time>.csv` until Enter again (**■ Stop recording**) or until Total Commander closes. The files use the list separator and decimal sign of your Windows, so Excel opens them directly; Enter opens a log, F5 copies it, F8 deletes it.
+- **↗ Open the folder** jumps to the real folder (`History` next to the plugin, or `HistoryDir=`).
+
 ## Columns and keys
 
 PCInfo offers its own column set: **Value** (the summary of a section or device, or the current value of a reading), **Min**, **Max**, **Average** (readings only). They are also available as fields `PC Info.Value` etc. for your own column sets. `DefaultColumns=0` in the ini turns the default column set off.
@@ -119,8 +151,10 @@ PCInfo offers its own column set: **Value** (the summary of a section or device,
 | F5 | save the file (report, device, readings) to the other panel |
 | Ctrl+R | read again: the root and the sections re-read the hardware, Sensors re-read the sensors |
 | Enter on **↗ Open HWiNFO** | start HWiNFO or bring it to the front |
+| Enter on **● Record to CSV** / **■ Stop recording** | start / stop the sensor log |
+| F8 in History | delete a sensor log |
 
-The plugin is read-only: nothing can be deleted, moved or changed.
+Apart from the logs in History, nothing can be deleted, moved or changed.
 
 **No Value / Min / Max columns, only sizes and dates?** Total Commander asks the plugin for its columns when you *enter* PC Info (from `\\\` or from another folder). It also remembers the view of every panel and tab: when a panel was in another view (for example *Full*) as you closed Total Commander and opens inside PC Info at the next start, it keeps that view, and the Size column then shows the size of the small text files, not the readings. Go up to `\\\` and enter **PC Info** again: the plugin's columns appear, and from then on Total Commander restores them at the next start too.
 
@@ -137,11 +171,14 @@ HideSerials=0            ; 1 = hide serial numbers, UUID, MAC, IP, Wi-Fi name, c
 HWiNFO=                  ; path to HWiNFO64.exe for "Open HWiNFO" when it is not found by itself
 SensorNames=auto         ; auto (plugin language) | english
 DefaultColumns=1
+HistoryDir=              ; folder of the history; empty = "History" next to the plugin
+DiskHistory=1            ; 0 = no daily drive health rows
+SensorLogInterval=2      ; seconds between two rows of a sensor log
 ```
 
 ## Privacy
 
-- PCInfo only reads; it never writes to the system and makes **no network connections**. No telemetry, no update checks.
+- PCInfo only reads the hardware and makes **no network connections**. No telemetry, no update checks. The only files it writes are its own history in the `History` folder (a row per drive and day, and the sensor logs you start yourself).
 - Reports contain serial numbers, MAC and IP addresses, the name of your Wi-Fi network, your user name and the names of paired Bluetooth devices. Before you post a report, set `HideSerials=1`: these values become `••••••••` and the computer name becomes "PC".
 
 ## Limits
@@ -158,6 +195,9 @@ DefaultColumns=1
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.4 (2026-11-30)
+- Check-up: problems and tips found in the hardware data (memory below its rated speed or in single-channel mode, a narrowed PCIe link, a missing or old video driver, NVMe / SMART warnings and wear, little free space, a worn battery, an old BIOS, Secure Boot / TPM, devices with errors in Device Manager, overheating). History: drive health once a day with the trend and an estimate; the sensors recorded into CSV files.
 
 ### 1.3.1 (2026-11-29)
 - Loads on Windows 7 and 8.1: the plugin no longer requires a function that exists only since Windows 8. Thanks, petermad!

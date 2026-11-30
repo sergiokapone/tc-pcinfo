@@ -1,5 +1,5 @@
-PCInfo 1.3.1 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
-==============================================================================================
+PCInfo 1.4 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
+============================================================================================
 
 PCInfo shows the hardware of this computer as a virtual folder in Network Neighborhood
 ("PC Info"): processor, memory modules, video cards and monitors, disks with their health,
@@ -12,12 +12,14 @@ driver when it is installed and Total Commander runs as administrator.
 Requires Windows 7 or later (tested on Windows 10).
 
 INSTALLATION
-  Open PCInfo-1.3.1.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open PCInfo-1.4.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "PC Info".
 
 FOLDERS
   ≡ Summary     the whole computer on one page
+  Check-up      problems (⚠) and tips (ℹ) found in the hardware data, and what is fine (✓)
   Report        the full report as .txt / .md / .html / .json (F5 saves it)
+  History       drive health over the days; sensor logs (CSV)
   System        OS (with user), computer, motherboard and slots, BIOS/UEFI, TPM, Secure Boot, virtualization
   Processor     model, CPUID signature, microcode, cores/threads (P/E), clocks, caches,
                 instruction sets, x86-64 level
@@ -57,7 +59,8 @@ KEYS
   Enter / F3    view the file (.html, .md, .json open in their programs)
   F5            save the file to the other panel
   Ctrl+R        read again (hardware in the root and sections, sensors in Sensors)
-  The plugin is read-only.
+  Enter on "● Record to CSV" (Sensors): record the sensors into History until Enter again
+  F8 in History deletes a sensor log; otherwise the plugin is read-only.
 
 SETTINGS (PCInfo.ini next to the plugin; see PCInfo.ini.example)
   Language=auto            auto (as Total Commander) | en | uk | ru
@@ -67,10 +70,14 @@ SETTINGS (PCInfo.ini next to the plugin; see PCInfo.ini.example)
   HWiNFO=                  path to HWiNFO64.exe for "Open HWiNFO" when it is not found
   SensorNames=auto         auto (plugin language) | english
   DefaultColumns=1         0 = no own column set
+  HistoryDir=              folder of the history (empty = History next to the plugin)
+  DiskHistory=1            0 = no daily drive health rows
+  SensorLogInterval=2      seconds between two rows of a sensor log
 
 PRIVACY
-  PCInfo only reads and makes no network connections. Reports contain serial numbers,
-  MAC/IP addresses, your Wi-Fi and user name: set HideSerials=1 before posting a report.
+  PCInfo reads the hardware and makes no network connections; it writes only its own
+  History folder. Reports contain serial numbers, MAC/IP addresses, your Wi-Fi and
+  user name: set HideSerials=1 before posting a report.
 
 LIMITS
   - CPU temperature and power need PawnIO and Total Commander as administrator (64-bit).

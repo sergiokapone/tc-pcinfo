@@ -23,3 +23,14 @@ SensorNames=auto
 
 ; 1 = the plugin offers its own columns (Value / Min / Max / Average); 0 = Total Commander's default view
 DefaultColumns=1
+
+; Folder for the history (environment variables allowed; a relative path is relative to the plugin).
+; Empty = "History" next to the plugin. PCInfo writes nothing anywhere else.
+HistoryDir=
+
+; 1 = once a day, when PCInfo reads the hardware, add a row per drive (wear, data written, hours) to
+;     <HistoryDir>\disks.csv; "History\≡ Disk health" shows the trend. 0 = off
+DiskHistory=1
+
+; Seconds between two rows of the sensor log ("● Record to CSV" in the Sensors folder, Enter starts and stops it)
+SensorLogInterval=2
