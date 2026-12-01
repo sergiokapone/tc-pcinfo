@@ -1,4 +1,4 @@
-PCInfo 1.5 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
+PCInfo 1.6 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
 ============================================================================================
 
 PCInfo shows the hardware of this computer as a virtual folder in Network Neighborhood
@@ -12,21 +12,22 @@ driver when it is installed and Total Commander runs as administrator.
 Requires Windows 7 or later (tested on Windows 10).
 
 INSTALLATION
-  Open PCInfo-1.5.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open PCInfo-1.6.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "PC Info".
 
 FOLDERS
   ≡ Summary     the whole computer on one page
   Check-up      problems (⚠) and tips (ℹ) found in the hardware data, and what is fine (✓)
-  Report        the full report as .txt / .md / .html / .json (F5 saves it)
-  History       drive health over the days; sensor logs (CSV)
+  → Report      the full report as .txt / .md / .html / .json (F5 saves it)
+  → History     configuration changes; drive and battery health over the days; sensor logs (CSV)
   System        OS (with user), computer, motherboard and slots, BIOS/UEFI, TPM, Secure Boot, virtualization
   Processor     model, CPUID signature, microcode, cores/threads (P/E), clocks, caches,
                 instruction sets, x86-64 level
   Memory        overview and every module (size, type, speed, ranks, voltage, part number)
   Video         video cards (memory, PCIe link, driver) and monitors from their EDID
   Storage       disks: model, interface, firmware, TRIM, volumes (used %); NVMe health or SMART;
-                "Disk N - SMART": the whole NVMe health log / full SMART table
+                "Disk N - SMART": the whole NVMe health, error and self-test logs /
+                full SMART table
   Network       adapters, addresses, Wi-Fi details; virtual adapters are marked;
                 Bluetooth: version, chip maker, driver, paired devices
   Audio         sound devices and active endpoints
@@ -77,6 +78,8 @@ SETTINGS (PCInfo.ini next to the plugin; see PCInfo.ini.example)
   DefaultColumns=1         0 = no own column set
   HistoryDir=              folder of the history (empty = History next to the plugin)
   DiskHistory=1            0 = no daily drive health rows
+  ConfigHistory=1          0 = no log of configuration changes
+  BatteryHistory=1         0 = no daily battery rows
   SensorLogInterval=2      seconds between two rows of a sensor log
 
 PRIVACY
@@ -87,7 +90,7 @@ PRIVACY
 LIMITS
   - CPU temperature and power need PawnIO and Total Commander as administrator (64-bit).
   - SMART of SATA disks is read where the disk driver allows it without admin rights;
-    thresholds need admin rights; drive error / self-test logs are not read.
+    thresholds need admin rights; error / self-test logs are read for NVMe only.
   - The crash log needs the Windows Event Log service.
   - Names of network connections and some devices come from Windows in its language.
   - No public IP address: only a server on the internet knows it.

@@ -8,12 +8,12 @@
 - **Columns** with a one-line summary of every section and device; for sensors: Value, Min, Max, Average.
 - **Check-up:** what is wrong with this computer or could be better: memory below its rated speed or in single-channel mode, a narrowed PCIe link, a missing or old video driver, drive warnings and wear, little free space, a worn battery, an old BIOS, Secure Boot / TPM, devices with errors in Device Manager, overheating.
 - **Diagnostics** for whoever repairs or buys the computer: a crash log from the Windows event log (blue screens with the likely cause, sudden power losses, hardware, disk and video driver errors), what can be upgraded (free memory and M.2 slots, the board's maximum), a used-PC check (age, drive hours and unsafe shutdowns, battery) and Windows 11 readiness requirement by requirement.
-- **History:** drive health once a day (data written, wear, power-on hours) with the trend, and the sensors recorded into CSV files for Excel.
+- **History:** what changed in the configuration and when (BIOS, Windows updates, video driver, memory, drives, …), drive and battery health once a day with the trend, and the sensors recorded into CSV files for Excel.
 - **Reports** for a forum post or a support request, with `HideSerials=1` to hide serial numbers, MAC and IP addresses, the Wi-Fi name, the computer and user name.
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.5**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.6**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -60,7 +60,7 @@ Manual installation: copy `PCInfo.wfx` and `PCInfo.wfx64` into one folder and ad
 | **Processor** | model, CPUID signature, socket, microcode, cores / threads (performance and efficient cores on hybrid CPUs), clocks, caches, instruction sets, x86-64 level |
 | **Memory** | overview (installed, used, page file, kernel pools, slots, maximum) and every module: size, type, speed (rated / configured), ranks, voltage, maker, part number |
 | **Video** | every video card (video memory, PCIe link now and maximum, driver version and date, video BIOS) and every monitor from its EDID (model, size in inches, native resolution, frequency range, input, HDR, current mode) |
-| **Storage** | every disk: model, capacity, SSD / HDD, interface, firmware, TRIM, partition style, volumes (used / total, %); **NVMe health** (temperature, percentage used, data read / written, power-on hours, unsafe shutdowns, media errors) or **SMART** attributes of SATA disks; **Disk N — SMART**: the whole NVMe health log or the full SMART attribute table (value, worst, threshold, raw, status), like CrystalDiskInfo |
+| **Storage** | every disk: model, capacity, SSD / HDD, interface, firmware, TRIM, partition style, volumes (used / total, %); **NVMe health** (temperature, percentage used, data read / written, power-on hours, unsafe shutdowns, media errors) or **SMART** attributes of SATA disks; **Disk N — SMART**: the whole NVMe health log with the **error log** and the **self-test log**, or the full SMART attribute table (value, worst, threshold, raw, status), like CrystalDiskInfo |
 | **Network** | every adapter: state, speed, MAC, IPv4 / IPv6, gateway, DNS, DHCP; Wi-Fi network, standard, signal, channel, security; virtual adapters are marked; **Bluetooth** adapter: version (5.x), chip maker, driver, paired devices |
 | **Audio** | sound devices with their drivers, active playback and recording endpoints |
 | **Devices** | all PCI devices (vendor, class, PCIe link) and USB devices (VID:PID) |
@@ -153,8 +153,10 @@ No administrator rights are needed; the event log is only read.
 
 ## History
 
-The **History** folder keeps what a single look cannot show:
+The tool folders **→ Diagnostics**, **→ History** and **→ Report** start with an arrow, so they stay together above the hardware sections. The **→ History** folder keeps what a single look cannot show:
 
+- **≡ Configuration changes**: every time PCInfo reads the hardware it compares the configuration with the last time and writes what changed into `changes.csv`, with the date: BIOS version, Windows version and update, firmware type, Secure Boot, TPM, processor and its microcode, every memory module, video cards and their drivers, internal drives (size, firmware), batteries. "+" marks something added, "−" something removed. Below the log, the configuration as it is now. A failed read of one kind of part (no SMBIOS this time, for example) is not taken for a removal. `ConfigHistory=0` turns it off.
+- **≡ Battery health**: once a day a row per battery in `battery.csv` (full charge capacity, wear, charge cycles); the file shows the trend, the wear per month and, after a month, when the wear would reach 50 %. `BatteryHistory=0` turns it off.
 - **≡ Disk health**: once a day, when PCInfo reads the hardware, it adds a row per drive with health data (NVMe or SMART) to `disks.csv`: data written, percentage used, power-on hours, errors. The file shows the history of every drive, how much it writes a day and a month, and after a month an estimate of when the wear reaches 100 %. `DiskHistory=0` turns it off.
 - **Sensor logs**: Enter on **● Record to CSV** in the Sensors folder records all readings every 2 seconds (`SensorLogInterval=`) into `Sensors <date> <time>.csv` until Enter again (**■ Stop recording**) or until Total Commander closes. The files use the list separator and decimal sign of your Windows, so Excel opens them directly; Enter opens a log, F5 copies it, F8 deletes it.
 - **↗ Open the folder** jumps to the real folder (`History` next to the plugin, or `HistoryDir=`).
@@ -191,12 +193,14 @@ SensorNames=auto         ; auto (plugin language) | english
 DefaultColumns=1
 HistoryDir=              ; folder of the history; empty = "History" next to the plugin
 DiskHistory=1            ; 0 = no daily drive health rows
+ConfigHistory=1          ; 0 = no log of configuration changes
+BatteryHistory=1         ; 0 = no daily battery rows
 SensorLogInterval=2      ; seconds between two rows of a sensor log
 ```
 
 ## Privacy
 
-- PCInfo only reads the hardware and makes **no network connections**. No telemetry, no update checks. The only files it writes are its own history in the `History` folder (a row per drive and day, and the sensor logs you start yourself).
+- PCInfo only reads the hardware and makes **no network connections**. No telemetry, no update checks. The only files it writes are its own history in the `History` folder (a row per drive and battery and day, the configuration and its changes, and the sensor logs you start yourself). The configuration file holds no serial numbers: drives and batteries are told apart by a hash.
 - Reports contain serial numbers, Windows product keys, MAC and IP addresses, the name of your Wi-Fi network, your user name and the names of paired Bluetooth devices. Before you post a report, set `HideSerials=1`: these values become `••••••••` and the computer name becomes "PC".
 
 ## Limits
@@ -205,7 +209,7 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 - Total Commander shows a tooltip only for truncated file names, not for long values in the columns; the full text is in the file (F3 or Ctrl+Q).
 - GPU readings are what the display driver reports to Windows: some integrated GPUs report only the clock, a sleeping discrete GPU may report its last values.
 - Fans and voltages of the motherboard are not read (they would need a driver for every monitoring chip).
-- SMART of SATA disks is read without administrator rights where the disk driver allows it; otherwise the disk says so. The SMART thresholds need administrator rights. The error and self-test logs of the drives are not read.
+- SMART of SATA disks is read without administrator rights where the disk driver allows it; otherwise the disk says so. The SMART thresholds need administrator rights. The error and self-test logs are read for NVMe drives only; reading those of SATA disks needs administrator rights.
 - The crash log needs the Windows Event Log service; the Windows 11 CPU check goes by the processor's name and says so when it cannot tell.
 - Memory timings and chipset details beyond what Windows reports are not shown.
 - Names of network connections and some audio devices come from Windows in the language of your Windows.
@@ -214,6 +218,13 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.6 (2026-12-01)
+- **→ History\≡ Configuration changes**: what changed and when — BIOS, Windows version and updates, Secure Boot, TPM, processor and microcode, memory modules, video cards and drivers, internal drives, batteries.
+- **→ History\≡ Battery health**: full charge capacity, wear and cycles once a day, the wear per month and an estimate.
+- **Disk N — SMART** of NVMe drives: the error information log and the self-test log (type, result, power-on hours, failing LBA); a failed last self-test goes into the Check-up.
+- The tool folders start with "→" (→ Diagnostics, → History, → Report), so they stay together above the hardware. Thanks, KozakMak, for the idea!
+- The 32-bit plugin read the wrong Windows edition (the 32-bit view of the registry); fixed.
 
 ### 1.5 (2026-11-30)
 - **Diagnostics** folder: **Crash log** (blue screens with the stop code and the likely cause, sudden power losses, hangs, WHEA hardware errors, disk errors, video driver restarts, file system corruption from the last 90 days of the event log; dumps), **Upgrade** (memory slots and maximum, M.2 / PCIe slots, socket), **Used PC check** (age, drive hours, power cycles and unsafe shutdowns, battery, crashes, a list of things to check by hand), **Windows 11** readiness.

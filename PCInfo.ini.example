@@ -32,5 +32,14 @@ HistoryDir=
 ;     <HistoryDir>\disks.csv; "History\≡ Disk health" shows the trend. 0 = off
 DiskHistory=1
 
+; 1 = every time PCInfo reads the hardware, compare the configuration (BIOS, Windows, memory modules, video drivers,
+;     drives, batteries, ...) with the last time and log what changed in <HistoryDir>\changes.csv;
+;     "History\≡ Configuration changes" shows it. 0 = off
+ConfigHistory=1
+
+; 1 = once a day add a row per battery (full charge capacity, cycles) to <HistoryDir>\battery.csv;
+;     "History\≡ Battery health" shows the trend. 0 = off
+BatteryHistory=1
+
 ; Seconds between two rows of the sensor log ("● Record to CSV" in the Sensors folder, Enter starts and stops it)
 SensorLogInterval=2
