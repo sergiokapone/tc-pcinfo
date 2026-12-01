@@ -25,11 +25,12 @@ implied, including but not limited to merchantability, fitness for a particular 
 and non-infringement. The author is not liable for any damage or loss of data arising
 from the use of, or the inability to use, PCInfo. You use it at your own risk.
 
-THIRD-PARTY PARTS. PCInfo carries two signed modules of the PawnIO driver, IntelMSR
-and AMDFamily17, (C) namazso, https://github.com/namazso/PawnIO.Modules, licensed under
-the GNU Lesser General Public License 2.1 or later (text: PawnIO-modules-LGPL-2.1.txt).
-They are separate works and not covered by this license: you may extract, use and
-replace them under the LGPL; a file IntelMSR.bin or AMDFamily17.bin next to the plugin
+THIRD-PARTY PARTS. PCInfo carries four signed modules of the PawnIO driver from
+https://github.com/namazso/PawnIO.Modules: IntelMSR, AMDFamily17 and LpcIO, (C) namazso,
+and LpcThinkpadEC, (C) mews-se, licensed under the GNU Lesser General Public License 2.1
+or later (text: PawnIO-modules-LGPL-2.1.txt). They are separate works and not covered by
+this license: you may extract, use and replace them under the LGPL; a file of the same
+name (IntelMSR.bin, AMDFamily17.bin, LpcIO.bin, LpcThinkpadEC.bin) next to the plugin
 is used instead of the built-in one. The PawnIO driver itself is not included.
 HWiNFO is a product of REALiX s.r.o.; PCInfo is not affiliated with it and can only
 start it.

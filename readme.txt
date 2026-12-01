@@ -1,4 +1,4 @@
-PCInfo 1.6 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
+PCInfo 1.7 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
 ============================================================================================
 
 PCInfo shows the hardware of this computer as a virtual folder in Network Neighborhood
@@ -12,7 +12,7 @@ driver when it is installed and Total Commander runs as administrator.
 Requires Windows 7 or later (tested on Windows 10).
 
 INSTALLATION
-  Open PCInfo-1.6.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open PCInfo-1.7.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "PC Info".
 
 FOLDERS
@@ -56,6 +56,8 @@ SENSORS
     CPU      package and core temperatures, power (package, cores, graphics, DRAM),
              effective clock of every core (Intel Core; AMD Ryzen / EPYC: Tctl/Tdie,
              CCD temperatures, power)
+    Fans     every connected fan of a desktop board (Nuvoton NCT6779D and later,
+             ITE) or the fan of a ThinkPad; read only
   Without PawnIO the folder holds "⚠ CPU temperature" that says what is missing, and
   the column / Summary show the ACPI thermal zone, labelled "not the CPU sensor": a
   firmware value, often near the CPU, that can differ from the cores by 10 °C or more.
@@ -88,7 +90,8 @@ PRIVACY
   user name: set HideSerials=1 before posting a report.
 
 LIMITS
-  - CPU temperature and power need PawnIO and Total Commander as administrator (64-bit).
+  - CPU temperature and power and the fans need PawnIO and Total Commander as
+    administrator (64-bit). Fans of laptops other than ThinkPads are not read.
   - SMART of SATA disks is read where the disk driver allows it without admin rights;
     thresholds need admin rights; error / self-test logs are read for NVMe only.
   - The crash log needs the Windows Event Log service.

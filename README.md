@@ -1,9 +1,9 @@
 # PCInfo — your computer's hardware in Total Commander
 
-**PCInfo** is a file system plugin (WFX) for [Total Commander](https://www.ghisler.com/) that shows the hardware of your computer as a virtual folder, a little like HWiNFO's summary: processor, memory modules, video cards and monitors, disks with their health, network adapters and Bluetooth, audio, PCI/USB devices and the battery. Every device is a small text file you can view with F3, and the whole report can be saved as **TXT, Markdown, HTML or JSON**. Live **sensors** are read by the plugin itself: GPU temperature, clocks and load, drive temperatures and activity, memory, battery, network, CPU load and clock, and, with the free [PawnIO](https://pawnio.eu) driver, CPU core temperatures, power and core clocks.
+**PCInfo** is a file system plugin (WFX) for [Total Commander](https://www.ghisler.com/) that shows the hardware of your computer as a virtual folder, a little like HWiNFO's summary: processor, memory modules, video cards and monitors, disks with their health, network adapters and Bluetooth, audio, PCI/USB devices and the battery. Every device is a small text file you can view with F3, and the whole report can be saved as **TXT, Markdown, HTML or JSON**. Live **sensors** are read by the plugin itself: GPU temperature, clocks and load, drive temperatures and activity, memory, battery, network, CPU load and clock, and, with the free [PawnIO](https://pawnio.eu) driver, CPU core temperatures, power and core clocks and the fan speeds.
 
 - **Works out of the box:** no driver of its own, no administrator rights, nothing else to install. Everything is read with Windows' own interfaces (SMBIOS, CPUID, SetupAPI, DXGI, D3DKMT, EDID, storage queries, performance counters, IP Helper, WLAN API, battery queries).
-- **Optional:** CPU temperature and power need a kernel driver. If [PawnIO](https://pawnio.eu) is installed (signed, open source, also used by LibreHardwareMonitor and FanControl) and Total Commander runs as administrator, PCInfo uses it; otherwise everything else works and the Sensors folder says what is missing.
+- **Optional:** CPU temperature and power and the fans need a kernel driver. If [PawnIO](https://pawnio.eu) is installed (signed, open source, also used by LibreHardwareMonitor and FanControl) and Total Commander runs as administrator, PCInfo uses it; otherwise everything else works and the Sensors folder says what is missing.
 - **Fast.** The whole computer is read in about 0.1 second.
 - **Columns** with a one-line summary of every section and device; for sensors: Value, Min, Max, Average.
 - **Check-up:** what is wrong with this computer or could be better: memory below its rated speed or in single-channel mode, a narrowed PCIe link, a missing or old video driver, drive warnings and wear, little free space, a worn battery, an old BIOS, Secure Boot / TPM, devices with errors in Device Manager, overheating.
@@ -13,7 +13,7 @@
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.6**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -48,7 +48,7 @@ Freeware. Version **1.6**. [Download](https://github.com/sergiokapone/tc-pcinfo/
 
 Manual installation: copy `PCInfo.wfx` and `PCInfo.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*.
 
-**Requirements:** Total Commander (tested with 11.58, 64-bit; the 32-bit build is included), Windows 7 or later (tested on Windows 10). Optional: [PawnIO](https://pawnio.eu) for CPU temperature and power.
+**Requirements:** Total Commander (tested with 11.58, 64-bit; the 32-bit build is included), Windows 7 or later (tested on Windows 10). Optional: [PawnIO](https://pawnio.eu) for CPU temperature and power and the fans.
 
 ## What you see
 
@@ -84,6 +84,7 @@ Every sensor is a folder, every reading a file with the columns **Value, Min, Ma
 |---|---|---|
 | **CPU** | total load, average clock | nothing |
 | | package and per-core temperatures (P- and E-cores on hybrid Intel CPUs), core max / average; package, IA-core, graphics and DRAM power (RAPL); effective clock of every core. AMD Ryzen / EPYC: Tctl/Tdie, CCD temperatures, package and core power | [PawnIO](https://pawnio.eu) and Total Commander running as administrator |
+| **Fans** | speed of every connected fan of a desktop board (Super I/O chips Nuvoton NCT6779D and later, ITE IT86xx / IT87xx) or of a ThinkPad (embedded controller) | [PawnIO](https://pawnio.eu) and Total Commander running as administrator |
 | **GPU** (every video card) | temperature, fan, power (of the limit), core and memory clock, core voltage, load, dedicated and shared memory, as far as the driver reports them (as in Task Manager) | nothing |
 | **ACPI thermal zones** | the temperatures the firmware reports (on laptops often close to the CPU) | nothing |
 | **Memory** | load, used, available, committed | nothing |
@@ -95,7 +96,7 @@ Every sensor is a folder, every reading a file with the columns **Value, Min, Ma
 
 ![A video card (D3DKMT: temperature, clocks, load, memory) and an NVMe drive (all its temperature sensors, activity, read and write rate)](screenshots/7-sensors-gpu-drive.png)
 
-**CPU temperature and power.** Windows does not give the core temperatures, power and core clocks to ordinary programs; only a kernel driver can read them. PCInfo has no driver of its own: it uses **PawnIO**, an open-source, signed driver that LibreHardwareMonitor and FanControl use too, with its signed modules *IntelMSR* and *AMDFamily17* that PCInfo carries inside. PawnIO admits administrator processes only, so Total Commander has to run as administrator. Without it, the Sensors folder holds **⚠ CPU temperature**, a file that says what is missing; all other sensors work anyway.
+**CPU temperature and power.** Windows does not give the core temperatures, power and core clocks to ordinary programs; only a kernel driver can read them. PCInfo has no driver of its own: it uses **PawnIO**, an open-source, signed driver that LibreHardwareMonitor and FanControl use too, with its signed modules *IntelMSR* and *AMDFamily17* that PCInfo carries inside. The same way PCInfo reads the **fan speeds** with the modules *LpcIO* (the Super I/O chip of a desktop board) and *LpcThinkpadEC* (the embedded controller of a ThinkPad, through its second interface, the one TPFanControl uses); it only reads, it never sets a fan. Laptops of other makers keep the fan in a model-specific place of their embedded controller and are not read. PawnIO admits administrator processes only, so Total Commander has to run as administrator. Without it, the Sensors folder holds **⚠ CPU temperature**, a file that says what is missing; all other sensors work anyway.
 
 **Without PawnIO** the Sensors column and the Summary show the hottest **ACPI thermal zone** instead, labelled "ACPI 52 °C (not the CPU sensor)". Windows gives this value without a driver, but it is not the CPU's own sensor: the firmware (BIOS / embedded controller) publishes it for its fan control, measured wherever the board maker decided and updated every few seconds. It can differ from the core temperatures by 10 °C or more; a dummy 27.8 °C (common on desktop boards) is ignored.
 
@@ -208,7 +209,7 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 - CPU temperature and power need PawnIO and Total Commander running as administrator (64-bit Total Commander; Intel Core and AMD Ryzen / EPYC). Without them the CPU sensor shows load and average clock, and the ACPI thermal zone stands in as a rough value.
 - Total Commander shows a tooltip only for truncated file names, not for long values in the columns; the full text is in the file (F3 or Ctrl+Q).
 - GPU readings are what the display driver reports to Windows: some integrated GPUs report only the clock, a sleeping discrete GPU may report its last values.
-- Fans and voltages of the motherboard are not read (they would need a driver for every monitoring chip).
+- Fans: desktop boards with a Nuvoton NCT6779D or later or an ITE chip, and ThinkPads (one fan); not older Nuvoton, Fintek or the ASUS embedded controller, not laptops of other makers. Only fans that turn are listed on a desktop board. The voltages of the board are not read.
 - SMART of SATA disks is read without administrator rights where the disk driver allows it; otherwise the disk says so. The SMART thresholds need administrator rights. The error and self-test logs are read for NVMe drives only; reading those of SATA disks needs administrator rights.
 - The crash log needs the Windows Event Log service; the Windows 11 CPU check goes by the processor's name and says so when it cannot tell.
 - Memory timings and chipset details beyond what Windows reports are not shown.
@@ -218,6 +219,10 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.7 (2026-12-01)
+- **Fans** in Sensors, through PawnIO: every connected fan of a desktop board (Nuvoton NCT6779D and later, ITE) and the fan of a ThinkPad. Thanks, Hurdet, for the question!
+- A PawnIO module file next to the plugin was not picked up instead of the built-in one; fixed.
 
 ### 1.6 (2026-12-01)
 - **→ History\≡ Configuration changes**: what changed and when — BIOS, Windows version and updates, Secure Boot, TPM, processor and microcode, memory modules, video cards and drivers, internal drives, batteries.
@@ -262,7 +267,7 @@ First public version.
 
 Freeware: free for private and commercial use; you may share the unchanged zip. The source code is not published. See [LICENSE](LICENSE).
 
-PCInfo carries the signed PawnIO modules *IntelMSR* and *AMDFamily17* by namazso ([PawnIO.Modules](https://github.com/namazso/PawnIO.Modules), LGPL-2.1-or-later, text in `PawnIO-modules-LGPL-2.1.txt` in the zip). They are separate works: you may extract them, and a file `IntelMSR.bin` or `AMDFamily17.bin` next to the plugin is used instead of the built-in one. PawnIO itself is not included; it is installed from [pawnio.eu](https://pawnio.eu).
+PCInfo carries the signed PawnIO modules *IntelMSR*, *AMDFamily17* and *LpcIO* by namazso and *LpcThinkpadEC* by mews-se ([PawnIO.Modules](https://github.com/namazso/PawnIO.Modules), LGPL-2.1-or-later, text in `PawnIO-modules-LGPL-2.1.txt` in the zip). They are separate works: you may extract them, and a file of the same name (`IntelMSR.bin`, `AMDFamily17.bin`, `LpcIO.bin`, `LpcThinkpadEC.bin`) next to the plugin is used instead of the built-in one. PawnIO itself is not included; it is installed from [pawnio.eu](https://pawnio.eu).
 
 Bugs and ideas: [issues](https://github.com/sergiokapone/tc-pcinfo/issues).
 
