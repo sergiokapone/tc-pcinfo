@@ -220,7 +220,7 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 
 ## Changelog
 
-### 1.7 (2026-12-01)
+### 1.7 (2026-12-03)
 - **Fans** in Sensors, through PawnIO: every connected fan of a desktop board (Nuvoton NCT6779D and later, ITE) and the fan of a ThinkPad. Thanks, Hurdet, for the question!
 - Enter on a report or CSV file of a type that has no program in Windows (often .md and .json) gave "Error executing program (31)"; the Lister shows it now. Thanks, sarisan!
 - A PawnIO module file next to the plugin was not picked up instead of the built-in one; fixed.
