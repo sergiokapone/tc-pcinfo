@@ -1,4 +1,4 @@
-PCInfo 1.8 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
+PCInfo 1.8.1 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
 ============================================================================================
 
 PCInfo shows the hardware of this computer as a virtual folder in Network Neighborhood
@@ -12,11 +12,11 @@ driver when it is installed and Total Commander runs as administrator.
 Requires Windows 7 or later (tested on Windows 10).
 
 INSTALLATION
-  Open PCInfo-1.8.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open PCInfo-1.8.1.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "PC Info".
 
 FOLDERS
-  ≡ Summary     the whole computer on one page
+  Summary       the whole computer on one page
   Check-up      problems (⚠) and tips (ℹ) found in the hardware data, and what is fine (✓)
   → Report      the full report as .txt / .md / .html / .json (F5 saves it)
   → History     configuration changes; drive and battery health over the days; sensor logs (CSV)
@@ -42,7 +42,7 @@ FOLDERS
                 hardware changes, SAVE THE DRIVERS to a folder / RESTORE THEM (progress
                 window, restore.cmd; needs administrator rights, Windows 10 1607+)
   Sensors       live readings (see below)
-  Every folder starts with "≡ <section>" = all of its devices in one file.
+  Every folder holds a file named like the folder (e.g. "Memory") = all of its devices in one file.
 
 SENSORS
   Every sensor is a folder, every reading a file with the columns Value, Min, Max, Average
@@ -62,16 +62,16 @@ SENSORS
              CCD temperatures, power)
     Fans     every connected fan of a desktop board (Nuvoton NCT6779D and later,
              ITE) or the fan of a ThinkPad; read only
-  Without PawnIO the folder holds "⚠ CPU temperature" that says what is missing, and
+  Without PawnIO the folder holds "CPU temperature" that says what is missing, and
   the column / Summary show the ACPI thermal zone, labelled "not the CPU sensor": a
   firmware value, often near the CPU, that can differ from the cores by 10 °C or more.
-  When HWiNFO is found, "↗ Open HWiNFO" starts it (Enter).
+  When HWiNFO is found, "Open HWiNFO" starts it (Enter).
 
 KEYS
   Enter / F3    view the file (.html, .md, .json open in their programs)
   F5            save the file to the other panel
   Ctrl+R        read again (hardware in the root and sections, sensors in Sensors)
-  Enter on "● Record to CSV" (Sensors): record the sensors into History until Enter again
+  Enter on "Record to CSV" (Sensors): record the sensors into History until Enter again
   F8 in History deletes a sensor log; otherwise the plugin is read-only.
 
 SETTINGS (PCInfo.ini next to the plugin; see PCInfo.ini.example)
