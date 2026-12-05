@@ -43,3 +43,20 @@ BatteryHistory=1
 
 ; Seconds between two rows of the sensor log ("● Record to CSV" in the Sensors folder, Enter starts and stops it)
 SensorLogInterval=2
+
+; 1 = the root row "⚙ Settings" (a window with all these settings); 0 = hide it (the window then opens only from the command line: quote settings)
+SettingsEntry=1
+
+; Theme of the settings window: auto (as Total Commander) | light | dark
+Theme=auto
+
+; 1 = the folder "→ Device Manager": devices with an error (Enter = their properties), disabled devices, drivers with date and age,
+;     "Check for driver updates" (asks Windows Update on request), open the real Device Manager. 0 = no such folder
+DeviceManager=1
+
+; A driver of video, network, audio, Bluetooth, camera, firmware or storage older than this many years is marked as old
+DriverAgeYears=3
+
+; Folder for "Save the drivers" in "Device Manager" (environment variables allowed; a relative path is relative to the plugin).
+; Empty = "Drivers" next to the plugin. The drivers go to <DriversDir>\<computer name>\<date> together with restore.cmd.
+DriversDir=

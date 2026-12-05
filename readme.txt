@@ -1,4 +1,4 @@
-PCInfo 1.7 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
+PCInfo 1.8 - your computer's hardware in Total Commander (file system plugin, 32 and 64 bit)
 ============================================================================================
 
 PCInfo shows the hardware of this computer as a virtual folder in Network Neighborhood
@@ -12,7 +12,7 @@ driver when it is installed and Total Commander runs as administrator.
 Requires Windows 7 or later (tested on Windows 10).
 
 INSTALLATION
-  Open PCInfo-1.7.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open PCInfo-1.8.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "PC Info".
 
 FOLDERS
@@ -37,6 +37,10 @@ FOLDERS
                 disk and video driver errors from the event log, 90 days), Upgrade
                 (memory / M.2 slots, maximum), Used PC check (age, drive hours, unsafe
                 shutdowns, battery), Windows 11 readiness
+  Device Manager  devices with errors (Enter = properties of the device), disabled
+                devices, drivers with date and age, the maker's driver page, scan for
+                hardware changes, SAVE THE DRIVERS to a folder / RESTORE THEM (progress
+                window, restore.cmd; needs administrator rights, Windows 10 1607+)
   Sensors       live readings (see below)
   Every folder starts with "≡ <section>" = all of its devices in one file.
 
@@ -83,6 +87,12 @@ SETTINGS (PCInfo.ini next to the plugin; see PCInfo.ini.example)
   ConfigHistory=1          0 = no log of configuration changes
   BatteryHistory=1         0 = no daily battery rows
   SensorLogInterval=2      seconds between two rows of a sensor log
+  SettingsEntry=1          0 = no row "Settings" in the root (it opens a window with all of this)
+  Theme=auto               theme of the settings window: auto | light | dark
+  DeviceManager=1          0 = no folder "Device Manager"
+  DriverAgeYears=3         a driver older than this is marked as possibly outdated
+  DriversDir=              folder for the saved drivers (empty = Drivers next to the plugin)
+  [DriverSites]            maker=address of the driver page ({model} {name} {vendor})
 
 PRIVACY
   PCInfo reads the hardware and makes no network connections; it writes only its own

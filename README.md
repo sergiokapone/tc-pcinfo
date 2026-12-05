@@ -8,12 +8,14 @@
 - **Columns** with a one-line summary of every section and device; for sensors: Value, Min, Max, Average.
 - **Check-up:** what is wrong with this computer or could be better: memory below its rated speed or in single-channel mode, a narrowed PCIe link, a missing or old video driver, drive warnings and wear, little free space, a worn battery, an old BIOS, Secure Boot / TPM, devices with errors in Device Manager, overheating.
 - **Diagnostics** for whoever repairs or buys the computer: a crash log from the Windows event log (blue screens with the likely cause, sudden power losses, hardware, disk and video driver errors), what can be upgraded (free memory and M.2 slots, the board's maximum), a used-PC check (age, drive hours and unsafe shutdowns, battery) and Windows 11 readiness requirement by requirement.
+- **Device Manager** in one folder: devices with errors (Enter opens the properties of the device), drivers with their age, the maker's driver page, and **saving all drivers to a folder and restoring them** after a reinstall of Windows, with a progress bar.
+- **Settings window** (the row **⚙ Settings** in the root): every setting by check box, field or list, no ini editing.
 - **History:** what changed in the configuration and when (BIOS, Windows updates, video driver, memory, drives, …), drive and battery health once a day with the trend, and the sensors recorded into CSV files for Excel.
 - **Reports** for a forum post or a support request, with `HideSerials=1` to hide serial numbers, MAC and IP addresses, the Wi-Fi name, the computer and user name.
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.8**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -29,6 +31,7 @@ Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-pcinfo/
 - [Reports](#reports)
 - [Check-up](#check-up)
 - [Diagnostics](#diagnostics)
+- [Device Manager](#device-manager)
 - [History](#history)
 - [Columns and keys](#columns-and-keys)
 - [Settings](#settings)
@@ -66,6 +69,7 @@ Manual installation: copy `PCInfo.wfx` and `PCInfo.wfx64` into one folder and ad
 | **Devices** | all PCI devices (vendor, class, PCIe link) and USB devices (VID:PID) |
 | **Battery** | (laptops) design and full-charge capacity, wear, cycle count, charge, voltage, state |
 | **Diagnostics** | crash log, upgrade, used-PC check, Windows 11 readiness, see below |
+| **Device Manager** | devices with errors, drivers, saving and restoring the drivers, see below |
 | **Sensors** | live readings, see below |
 
 Every folder starts with **≡ &lt;section&gt;**, all of its devices in one file. F3 (or Enter) shows a file in the Lister, Ctrl+Q in the other panel, F5 copies it out.
@@ -152,9 +156,27 @@ The **Diagnostics** folder answers the questions of a repair shop or a buyer of 
 
 No administrator rights are needed; the event log is only read.
 
+## Device Manager
+
+The **→ Device Manager** folder shows what Device Manager shows, collected on one page, and does what you would otherwise click through its windows for. Reading needs no administrator rights.
+
+| Entry | What it is |
+|---|---|
+| **Devices with errors** | every device with a yellow mark: the error code and what it means, class, maker, driver (version, date, provider), hardware ID, location and what to do about it. Every such device also has its own **⚠ row**: F3 shows the text, **Enter opens the properties window** of that device |
+| **Disabled devices** | the devices switched off by hand |
+| **Drivers** | every non-Microsoft driver with version, date, provider and age. Video, network, audio, Bluetooth, camera, firmware and storage drivers older than `DriverAgeYears` (3) are listed first as possibly outdated; the rest (chipset, HID, services) follows, oldest first. Placeholder dates (a driver dated before 2000) are not counted |
+| **↗ Open Device Manager** | the real one (`devmgmt.msc`) |
+| **↗ Manufacturer's driver page** | the support page of the maker of your PC (the name comes from the BIOS: Lenovo, Dell, HP, ASUS, Acer, MSI, Gigabyte, Samsung, Huawei, ASRock, Toshiba / Dynabook, Fujitsu, Surface); for any other maker a web search "maker model drivers". The address can be changed or added in the `[DriverSites]` section of the ini |
+| **↻ Scan for hardware changes** | asks Windows to look for new hardware and tells what changed (devices and errors before and after); without administrator rights Windows asks for permission |
+| **↓ Save the drivers** | asks for a folder and saves all third-party drivers from the Windows driver store into `<folder>\<computer name>\<date>`, together with a `restore.cmd` that puts them back without the plugin or Total Commander. A window with a progress bar shows the packages one by one; Windows asks for administrator rights |
+| **↑ Restore the saved drivers** | asks for the folder (the folder with the copies, then the newest one is taken, or one copy itself), shows the path, and after your confirmation installs every driver with a progress bar. Handy after reinstalling Windows |
+| **↗ Folder of the saved drivers** | goes to the folder `DriversDir` (by default `Drivers` next to the plugin: the plugin stays portable) |
+
+Saving and restoring use `pnputil` (Windows 10 version 1607 and later). Drivers that a program installs together with itself (control panels of NVIDIA, Realtek, Dolby, Lenovo Vantage) and firmware are not part of a driver store copy.
+
 ## History
 
-The tool folders **→ Diagnostics**, **→ History** and **→ Report** start with an arrow, so they stay together above the hardware sections. The **→ History** folder keeps what a single look cannot show:
+The tool folders **→ Diagnostics**, **→ Device Manager**, **→ History** and **→ Report** start with an arrow, so they stay together above the hardware sections. The **→ History** folder keeps what a single look cannot show:
 
 - **≡ Configuration changes**: every time PCInfo reads the hardware it compares the configuration with the last time and writes what changed into `changes.csv`, with the date: BIOS version, Windows version and update, firmware type, Secure Boot, TPM, processor and its microcode, every memory module, video cards and their drivers, internal drives (size, firmware), batteries. "+" marks something added, "−" something removed. Below the log, the configuration as it is now. A failed read of one kind of part (no SMBIOS this time, for example) is not taken for a removal. `ConfigHistory=0` turns it off.
 - **≡ Battery health**: once a day a row per battery in `battery.csv` (full charge capacity, wear, charge cycles); the file shows the trend, the wear per month and, after a month, when the wear would reach 50 %. `BatteryHistory=0` turns it off.
@@ -181,7 +203,7 @@ Apart from the logs in History, nothing can be deleted, moved or changed.
 
 ## Settings
 
-`PCInfo.ini` next to the plugin (copy `PCInfo.ini.example`; all keys are optional):
+The row **⚙ Settings** in the root opens a window with all of these settings (four tabs; check boxes, fields, lists; **OK** writes only what you changed). The same in a file: `PCInfo.ini` next to the plugin (copy `PCInfo.ini.example`; all keys are optional):
 
 ```ini
 [PCInfo]
@@ -197,6 +219,14 @@ DiskHistory=1            ; 0 = no daily drive health rows
 ConfigHistory=1          ; 0 = no log of configuration changes
 BatteryHistory=1         ; 0 = no daily battery rows
 SensorLogInterval=2      ; seconds between two rows of a sensor log
+SettingsEntry=1          ; 0 = no row "Settings" in the root
+Theme=auto               ; theme of the settings window: auto (as Total Commander) | light | dark
+DeviceManager=1          ; 0 = no folder "→ Device Manager"
+DriverAgeYears=3         ; a driver older than this is marked as possibly outdated
+DriversDir=              ; folder for the saved drivers; empty = "Drivers" next to the plugin
+
+[DriverSites]            ; optional: maker=address of the driver page; {model} {name} {vendor} are filled in
+;lenovo=https://pcsupport.lenovo.com/us/en/search?query={model}
 ```
 
 ## Privacy
@@ -219,6 +249,11 @@ SensorLogInterval=2      ; seconds between two rows of a sensor log
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.8 (2026-12-05)
+- **⚙ Settings**: a window with all settings (row in the root, like in GitRepos), light and dark.
+- **→ Device Manager**: devices with errors (each with a row that opens its properties), disabled devices, drivers with date and age, the maker's driver page, scan for hardware changes.
+- **Save the drivers / Restore the saved drivers**: all third-party drivers to a folder of your choice and back, for a reinstall of Windows; a progress window, a `restore.cmd` next to the copy.
 
 ### 1.7 (2026-12-03)
 - **Fans** in Sensors, through PawnIO: every connected fan of a desktop board (Nuvoton NCT6779D and later, ITE) and the fan of a ThinkPad. Thanks, Hurdet, for the question!
