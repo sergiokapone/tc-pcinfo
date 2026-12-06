@@ -15,7 +15,7 @@
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.8.2**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.8.3**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -257,6 +257,9 @@ DriversDir=              ; where the folder dialog of "Save the drivers" starts;
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.8.3 (2026-12-06)
+- **Sensors open fast.** Entering **Sensors** (and a sensor folder) no longer stalls: the model and temperature of the drives are kept for 60 s, because one SATA drive needed up to 2 s to answer the temperature query on every entry. The activity and the read / write rates stay live.
 
 ### 1.8.2 (2026-12-06)
 - **→ Drivers** is a folder of its own now: driver age, the maker's driver page, save and restore; **→ Device Manager** keeps the devices with errors, disabled devices and the scan. The tool folders stand together in the root, **Settings** is the last row.
