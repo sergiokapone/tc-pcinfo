@@ -50,8 +50,9 @@ SettingsEntry=1
 ; Theme of the settings window: auto (as Total Commander) | light | dark
 Theme=auto
 
-; 1 = the folder "→ Device Manager": devices with an error (Enter = their properties), disabled devices, drivers with date and age,
-;     the maker's driver page, save and restore the drivers, open the real Device Manager. 0 = no such folder
+; 1 = the folders "→ Device Manager" (devices with an error, Enter = their properties; disabled devices; open the real Device Manager;
+;     scan for hardware changes) and "→ Drivers" (drivers with date and age, the maker's driver page, save and restore the drivers).
+;     0 = no such folders
 DeviceManager=1
 
 ; A driver of video, network, audio, Bluetooth, camera, firmware or storage older than this many years is marked as old
