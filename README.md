@@ -15,7 +15,7 @@
 - **Own icons** for every kind of device and reading.
 - 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.8.5**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
+Freeware. Version **1.8.6**. [Download](https://github.com/sergiokapone/tc-pcinfo/releases/latest) · [Forum thread](https://www.ghisler.ch/board/viewtopic.php?t=88292)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — PCInfo is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -46,7 +46,7 @@ Freeware. Version **1.8.5**. [Download](https://github.com/sergiokapone/tc-pcinf
 
 ## Installation
 
-1. Download `PCInfo-1.8.5.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
+1. Download `PCInfo-1.8.6.zip` from the [releases page](https://github.com/sergiokapone/tc-pcinfo/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to `plugins\wfx\PCInfo` and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **PC Info**.
 
@@ -257,6 +257,15 @@ DriversDir=              ; where the folder dialog of "Save the drivers" starts;
 - The hardware is read when you open the plugin; press Ctrl+R to read it again.
 
 ## Changelog
+
+### 1.8.6 (2026-12-15)
+
+#### Added
+- **Smooth controls**: the check boxes and buttons of the settings window and the Cancel / Close button of the driver window are drawn rounded and anti-aliased (GDI+), in the dark and the light theme.
+- **Message boxes in the Total Commander theme**: the plugin's questions and answers (for example after "Scan for hardware changes") no longer appear as a light system box in a dark TC.
+
+#### Fixed
+- **The driver save / restore window opens centred over Total Commander** (on its monitor), not in the middle of the screen.
 
 ### 1.8.5 (2026-12-14)
 
